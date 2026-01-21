@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Verified Verb List</title>
+<style>
+    body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        font-size: 16px;
+        color: #333;
+        margin: 0;
+        padding: 0;
+        background-color: #f8f9fa;
+        padding-top: 70px; /* Отступ под фиксированный хедер */
+    }
+
+    /* Блок SCREENSHOT */
+    #screenshot-bar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        background-color: #212529;
+        color: #28a745; /* Терминальный зеленый */
+        padding: 15px;
+        z-index: 1000;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.15);
+        font-family: 'Courier New', Courier, monospace;
+        font-size: 16px;
+        line-height: 1.4;
+        min-height: 24px;
+        word-wrap: break-word;
+        border-bottom: 2px solid #28a745;
+    }
+
+    #screenshot-label {
+        color: #fff;
+        font-weight: bold;
+        margin-right: 10px;
+    }
+
+    /* Контейнер списка */
+    .list-container {
+        padding: 10px 10px 40px 10px;
+        max-width: 600px;
+        margin: 0 auto;
+    }
+
+    /* Отдельная строка списка */
+    .item {
+        background: #fff;
+        margin-bottom: 8px;
+        border-radius: 10px;
+        padding: 12px;
+        display: flex;
+        align-items: flex-start;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        border: 1px solid #eee;
+    }
+
+    /* Кнопка с цифрой */
+    .num-btn {
+        flex-shrink: 0;
+        width: 42px;
+        height: 42px;
+        background-color: #e9ecef;
+        color: #495057;
+        border-radius: 12px; /* Мягкий квадрат */
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-weight: 700;
+        font-size: 16px;
+        margin-right: 15px;
+        cursor: pointer;
+        user-select: none;
+        transition: all 0.2s ease;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Активное состояние кнопки */
+    .num-btn.active {
+        background-color: #0d6efd;
+        color: #fff;
+        transform: scale(1.05);
+        box-shadow: 0 4px 8px rgba(13, 110, 253, 0.3);
+    }
+
+    /* Текстовый блок */
+    .content {
+        flex-grow: 1;
+        align-self: center;
+        line-height: 1.4;
+    }
+
+    .verb {
+        display: block;
+        font-weight: 700;
+        color: #0d6efd; /* Яркий синий */
+        font-size: 1.05em;
+        margin-bottom: 3px;
+    }
+
+    .rus {
+        color: #212529;
+        font-weight: 500;
+        margin-right: 6px;
+    }
+
+    .ex {
+        color: #6c757d;
+        font-style: italic;
+        font-size: 0.9em;
+        display: inline-block;
+    }
+
+    h3 {
+        margin: 25px 0 10px 5px;
+        color: #6c757d;
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: 1.2px;
+        border-bottom: 1px solid #ddd;
+        padding-bottom: 5px;
+    }
+</style>
+</head>
+<body>
+
+<div id="screenshot-bar">
+    <span id="screenshot-label">SCREENSHOT:</span>
+    <span id="selected-numbers"></span>
+</div>
+
+<div class="list-container">
+
+    <h3>Specifics (Reschedule)</h3>
+    
+    <div class="item">
+        <div class="num-btn" onclick="toggle(1, this)">1</div>
+        <div class="content">
+            <span class="verb">Reschedule for</span>
+            <span class="rus">Перенести на (день/цель)</span>
+            <span class="ex">(reschedule for Monday)</span>
+        </div>
+    </div>
+
+    <div class="item">
+        <div class="num-btn" onclick="toggle(2, this)">2</div>
+        <div class="content">
+            <span class="verb">Reschedule to</span>
+            <span class="rus">Перенести на (время/дату)</span>
+            <span class="ex">(reschedule to 3 PM)</span>
+        </div>
+    </div>
+
+    <h3>Professional Context</h3>
+
+    <div class="item">
+        <div class="num-btn" onclick="toggle(3, this)">3</div>
+        <div class="content">
+            <span class="verb">Account for</span> <span class="rus">Объяснять / Отчитываться за</span> <span class="ex">(account for the loss)</span>
+        </div>
+    </div>
+    <div class="item">
+        <div class="num-btn" onclick="toggle(4, this)">4</div>
+        <div class="content">
+            <span class="verb">Agree on</span> <span class="rus">Договориться о (чем-то)</span> <span class="ex">(agree on a date)</span>
+        </div>
+    </div>
+    <div class="item">
+        <div class="num-btn" onclick="toggle(5, this)">5</div>
+        <div class="content">
+            <span class="verb">Agree with</span> <span class="rus">Соглашаться с (кем-то)</span> <span class="ex">(agree with the boss)</span>
+        </div>
+    </div>
+    <div class="item">
+        <div class="num-btn" onclick="toggle(6, this)">6</div>
+        <div class="content">
+            <span class="verb">Apply for</span> <span class="rus">Подавать заявку на</span> <span class="ex">(apply for a job)</span>
+        </div>
+    </div>
+    <div class="item">
+        <div class="num-btn" onclick="toggle(7, this)">7</div>
+        <div class="content">
+            <span class="verb">Apply to</span> <span class="rus">Поступать в / Обращаться к</span> <span class="ex">(apply to university)</span>
+        </div>
+    </div>
+    <div class="item">
+        <div class="num-btn" onclick="toggle(8, this)">8</div>
+        <div class="content">
+            <span class="verb">Apologize for</span> <span class="rus">Извиняться за (поступок)</span> <span class="ex">(apologize for the delay)</span>
+        </div>
+    </div>
+    <div class="item">
+        <div class="num-btn" onclick="toggle(9, this)">9</div>
+        <div class="content">
+            <span class="verb">Apologize to</span> <span class="rus">Извиняться перед (кем-то)</span> <span class="ex">(apologize to the client)</span>
+        </div>
+    </div>
+    <div class="item">
+        <div class="num-btn" onclick="toggle(10, this)">10</div>
+        <div class="content">
+            <span class="verb">Argue for</span> <span class="rus">Выступать за</span> <span class="ex">(argue for the plan)</span>
+        </div>
+    </div>
+    <div class="item">
+        <div class="num-btn" onclick="toggle(11, this)">11</div>
+        <div class="content">
+            <span class="verb">Argue against</span> <span class="rus">Выступать против</span> <span class="ex">(argue against the cut)</span>
+        </div>
+    </div>
+    <div class="item">
+        <div class="num-btn" onclick="toggle(12, this)">12</div>
+        <div class="content">
+            <span class="verb">Argue with</span> <span class="rus">Спорить с</span> <span class="ex">(argue with a colleague)</span>
+        </div>
+    </div>
+    <div class="item">
+        <div class="num-btn" onclick="toggle(13, this)">13</div>
+        <div class="content">
+            <span class="verb">Arrange for</span> <span class="rus">Организовать / Устроить</span> <span class="ex">(arrange for a meeting)</span>
+        </div>
+    </div>
+    <div class="item">
+        <div class="num-btn" onclick="toggle(14, this)">14</div>
+        <div class="content">
+            <span class="verb">Benefit from</span> <span class="rus">Извлекать выгоду из</span> <span class="ex">(benefit from the deal)</span>
+        </div>
+    </div>
+    <div class="item">
+        <div class="num-btn" onclick="toggle(15, this)">15</div>
+        <div class="content">
+            <span class="verb">Collaborate on</span> <span class="rus">Работать совместно над</span> <span class="ex">(collaborate on a project)</span>
+        </div>
+    </div>
+    <div class="item">
+        <div class="num-btn" onclick="toggle(16, this)">16</div>
+        <div class="content">
+            <span class="verb">Collaborate with</span> <span class="rus">Сотрудничать с</span> <span class="ex">(collaborate with a team)</span>
+        </div>
+    </div>
+    <div class="item">
+        <div class="num-btn" onclick="toggle(17, this)">17</div>
+        <div class="content">
+            <span class="verb">Comment on</span> <span class="rus">Комментировать / Высказаться о</span> <span class="ex">(comment on the report)</span>
+        </div>
+    </div>
+    <div class="item">
+        <div class="num-btn" onclick="toggle(18, this)">18</div>
+        <div class="content">
+            <span class="verb">Commit to</span> <span class="rus">Обязаться / Посвятить себя</span> <span class="ex">(commit to the goal)</span>
+        </div>
+    </div>
+    <div class="item">
+        <div class="num-btn" onclick="toggle(19, this)">19</div>
+        <div class="content">
+            <span class="verb">Comply with</span> <span class="rus">Соблюдать / Соответствовать</span> <span class="ex">(comply with rules)</span>
+        </div>
+    </div>
+    <div class="item">
+        <div class="num-btn" onclick="toggle(20, this)">20</div>
+        <div class="content">
+            <span class="verb">Concentrate on</span> <span class="rus">Сосредоточиться на</span> <span class="ex">(concentrate on work)</span>
+        </div>
+    </div>
+    <div class="item">
+        <div class="num-btn" onclick="toggle(21, this)">21</div>
+        <div class="content">
+            <span class="verb">Contribute to</span> <span class="rus">Вносить вклад в / Способствовать</span> <span class="ex">(contribute to success)</span>
+        </div>
+    </div>
+    <div class="item">
+        <div class="num-btn" onclick="toggle(22, this)">22</div>
+        <div class="content">
+            <span class="verb">Deal with</span> <span class="rus">Решать / Иметь дело с</span> <span class="ex">(deal with complaints)</span>
+        </div>
+    </div>
+    <div class="item">
+        <div class="num-btn" onclick="toggle(23, this)">23</div>
+        <div class="content">
+            <span class="verb">Depend on</span> <span class="rus">Зависеть от</span> <span class="ex">(depend on the market)</span>
+        </div>
+    </div>
+    <div class="item">
+        <div class="num-btn" onclick="toggle(24, this)">24</div>
+        <div class="content">
+            <span class="verb">Elaborate on</span> <span class="rus">Уточнить / Детализировать</span> <span class="ex">(elaborate on the point)</span>
+        </div>
+    </div>
+    <div class="item">
+        <div class="num-btn" onclick="toggle(25, this)">25</div>
+        <div class="content">
+            <span class="verb">Focus on</span> <span class="rus">Сфокусироваться на</span> <span class="ex">(focus on results)</span>
+        </div>
+    </div>
+    <div class="item">
+        <div class="num-btn" onclick="toggle(26, this)">26</div>
+        <div class="content">
+            <span class="verb">Hear about</span> <span class="rus">Узнать о / Слышать о</span> <span class="ex">(hear about the job)</span>
+        </div>
+    </div>
+    <div class="item">
+        <div class="num-btn" onclick="toggle(27, this)">27</div>
+        <div class="content">
+            <span class="verb">Hear from</span> <span class="rus">Получить известие от</span> <span class="ex">(hear from HR)</span>
+        </div>
+    </div>
+    <div class="item">
+        <div class="num-btn" onclick="toggle(28, this)">28</div>
+        <div class="content">
+            <span class="verb">Invest in</span> <span class="rus">Инвестировать в / Вкладывать в</span> <span class="ex">(invest in stocks)</span>
+        </div>
+    </div>
+    <div class="item">
+        <div class="num-btn" onclick="toggle(29, this)">29</div>
+        <div class="content">
+            <span class="verb">Object to</span> <span class="rus">Возражать против</span> <span class="ex">(object to the terms)</span>
+        </div>
+    </div>
+    <div class="item">
+        <div class="num-btn" onclick="toggle(30, this)">30</div>
+        <div class="content">
+            <span class="verb">Participate in</span> <span class="rus">Участвовать в</span> <span class="ex">(participate in an event)</span>
+        </div>
+    </div>
+    <div class="item">
+        <div class="num-btn" onclick="toggle(31, this)">31</div>
+        <div class="content">
+            <span class="verb">Prepare for</span> <span class="rus">Подготовиться к</span> <span class="ex">(prepare for the demo)</span>
+        </div>
+    </div>
+    <div class="item">
+        <div class="num-btn" onclick="toggle(32, this)">32</div>
+        <div class="content">
+            <span class="verb">Provide with</span> <span class="rus">Обеспечить (чем-либо)</span> <span class="ex">(provide with details)</span>
+        </div>
+    </div>
+    <div class="item">
+        <div class="num-btn" onclick="toggle(33, this)">33</div>
+        <div class="content">
+            <span class="verb">Recover from</span> <span class="rus">Оправиться от / Восстановиться</span> <span class="ex">(recover from losses)</span>
+        </div>
+    </div>
+    <div class="item">
+        <div class="num-btn" onclick="toggle(34, this)">34</div>
+        <div class="content">
+            <span class="verb">Refer to</span> <span class="rus">Ссылаться на / Обращаться к</span> <span class="ex">(refer to the manual)</span>
+        </div>
+    </div>
+    <div class="item">
+        <div class="num-btn" onclick="toggle(35, this)">35</div>
+        <div class="content">
+            <span class="verb">Rely on</span> <span class="rus">Полагаться на</span> <span class="ex">(rely on data)</span>
+        </div>
+    </div>
+    <div class="item">
+        <div class="num-btn" onclick="toggle(36, this)">36</div>
+        <div class="content">
+            <span class="verb">Reply to</span> <span class="rus">Ответить на</span> <span class="ex">(reply to an email)</span>
+        </div>
+    </div>
+    <div class="item">
+        <div class="num-btn" onclick="toggle(37, this)">37</div>
+        <div class="content">
+            <span class="verb">Resign from</span> <span class="rus">Уволиться с / Уйти с</span> <span class="ex">(resign from the post)</span>
+        </div>
+    </div>
+    <div class="item">
+        <div class="num-btn" onclick="toggle(38, this)">38</div>
+        <div class="content">
+            <span class="verb">Respond to</span> <span class="rus">Реагировать на / Отвечать</span> <span class="ex">(respond to a crisis)</span>
+        </div>
+    </div>
+    <div class="item">
+        <div class="num-btn" onclick="toggle(39, this)">39</div>
+        <div class="content">
+            <span class="verb">Result from</span> <span class="rus">Быть следствием / Вытекать из</span> <span class="ex">(result from errors)</span>
+        </div>
+    </div>
+    <div class="item">
+        <div class="num-btn" onclick="toggle(40, this)">40</div>
+        <div class="content">
+            <span class="verb">Result in</span> <span class="rus">Привести к</span> <span class="ex">(result in success)</span>
+        </div>
+    </div>
+    <div class="item">
+        <div class="num-btn" onclick="toggle(41, this)">41</div>
+        <div class="content">
+            <span class="verb">Specialize in</span> <span class="rus">Специализироваться на</span> <span class="ex">(specialize in law)</span>
+        </div>
+    </div>
+    <div class="item">
+        <div class="num-btn" onclick="toggle(42, this)">42</div>
+        <div class="content">
+            <span class="verb">Succeed in</span> <span class="rus">Преуспеть в</span> <span class="ex">(succeed in business)</span>
+        </div>
+    </div>
+    <div class="item">
+        <div class="num-btn" onclick="toggle(43, this)">43</div>
+        <div class="content">
+            <span class="verb">Vote for</span> <span class="rus">Голосовать за</span> <span class="ex">(vote for the policy)</span>
+        </div>
+    </div>
+    <div class="item">
+        <div class="num-btn" onclick="toggle(44, this)">44</div>
+        <div class="content">
+            <span class="verb">Vote against</span> <span class="rus">Голосовать против</span> <span class="ex">(vote against the tax)</span>
+        </div>
+    </div>
+
+    <h3>Casual & Daily Life</h3>
+
+    <div class="item">
+        <div class="num-btn" onclick="toggle(45, this)">45</div>
+        <div class="content">
+            <span class="verb">Ask for</span> <span class="rus">Просить (что-либо)</span> <span class="ex">(ask for help)</span>
+        </div>
+    </div>
+    <div class="item">
+        <div class="num-btn" onclick="toggle(46, this)">46</div>
+        <div class="content">
+            <span class="verb">Believe in</span> <span class="rus">Верить в</span> <span class="ex">(believe in ghosts)</span>
+        </div>
+    </div>
+    <div class="item">
+        <div class="num-btn" onclick="toggle(47, this)">47</div>
+        <div class="content">
+            <span class="verb">Belong to</span> <span class="rus">Принадлежать (кому-либо)</span> <span class="ex">(belong to me)</span>
+        </div>
+    </div>
+    <div class="item">
+        <div class="num-btn" onclick="toggle(48, this)">48</div>
+        <div class="content">
+            <span class="verb">Bump into</span> <span class="rus">Наткнуться на / Случайно встретить</span> <span class="ex">(bump into an ex)</span>
+        </div>
+    </div>
+    <div class="item">
+        <div class="num-btn" onclick="toggle(49, this)">49</div>
+        <div class="content">
+            <span class="verb">Care about</span> <span class="rus">Волноваться о / Быть небезразличным</span> <span class="ex">(care about you)</span>
+        </div>
+    </div>
+    <div class="item">
+        <div class="num-btn" onclick="toggle(50, this)">50</div>
+        <div class="content">
+            <span class="verb">Chat with</span> <span class="rus">Болтать с</span> <span class="ex">(chat with friends)</span>
+        </div>
+    </div>
+    <div class="item">
+        <div class="num-btn" onclick="toggle(51, this)">51</div>
+        <div class="content">
+            <span class="verb">Complain about</span> <span class="rus">Жаловаться на</span> <span class="ex">(complain about food)</span>
+        </div>
+    </div>
+    <div class="item">
+        <div class="num-btn" onclick="toggle(52, this)">52</div>
+        <div class="content">
+            <span class="verb">Count on</span> <span class="rus">Рассчитывать на</span> <span class="ex">(count on family)</span>
+        </div>
+    </div>
+    <div class="item">
+        <div class="num-btn" onclick="toggle(53, this)">53</div>
+        <div class="content">
+            <span class="verb">Dream about</span> <span class="rus">Мечтать о / Видеть во сне</span> <span class="ex">(dream about travel)</span>
+        </div>
+    </div>
+    <div class="item">
+        <div class="num-btn" onclick="toggle(54, this)">54</div>
+        <div class="content">
+            <span class="verb">Forget about</span> <span class="rus">Забыть о</span> <span class="ex">(forget about it)</span>
+        </div>
+    </div>
+    <div class="item">
+        <div class="num-btn" onclick="toggle(55, this)">55</div>
+        <div class="content">
+            <span class="verb">Get used to</span> <span class="rus">Привыкнуть к</span> <span class="ex">(get used to noise)</span>
+        </div>
+    </div>
+    <div class="item">
+        <div class="num-btn" onclick="toggle(56, this)">56</div>
+        <div class="content">
+            <span class="verb">Go to</span> <span class="rus">Идти / Ехать в</span> <span class="ex">(go to a party)</span>
+        </div>
+    </div>
+    <div class="item">
+        <div class="num-btn" onclick="toggle(57, this)">57</div>
+        <div class="content">
+            <span class="verb">Happen to</span> <span class="rus">Случиться с</span> <span class="ex">(happen to the car)</span>
+        </div>
+    </div>
+    <div class="item">
+        <div class="num-btn" onclick="toggle(58, this)">58</div>
+        <div class="content">
+            <span class="verb">Help with</span> <span class="rus">Помочь с</span> <span class="ex">(help with bags)</span>
+        </div>
+    </div>
+    <div class="item">
+        <div class="num-btn" onclick="toggle(59, this)">59</div>
+        <div class="content">
+            <span class="verb">Hope for</span> <span class="rus">Надеяться на</span> <span class="ex">(hope for the best)</span>
+        </div>
+    </div>
+    <div class="item">
+        <div class="num-btn" onclick="toggle(60, this)">60</div>
+        <div class="content">
+            <span class="verb">Joke about</span> <span class="rus">Шутить над / по поводу</span> <span class="ex">(joke about it)</span>
+        </div>
+    </div>
+    <div class="item">
+        <div class="num-btn" onclick="toggle(61, this)">61</div>
+        <div class="content">
+            <span class="verb">Laugh at</span> <span class="rus">Смеяться над</span> <span class="ex">(laugh at a meme)</span>
+        </div>
+    </div>
+    <div class="item">
+        <div class="num-btn" onclick="toggle(62, this)">62</div>
+        <div class="content">
+            <span class="verb">Listen to</span> <span class="rus">Слушать (кого/что)</span> <span class="ex">(listen to music)</span>
+        </div>
+    </div>
+    <div class="item">
+        <div class="num-btn" onclick="toggle(63, this)">63</div>
+        <div class="content">
+            <span class="verb">Look at</span> <span class="rus">Смотреть на</span> <span class="ex">(look at the view)</span>
+        </div>
+    </div>
+    <div class="item">
+        <div class="num-btn" onclick="toggle(64, this)">64</div>
+        <div class="content">
+            <span class="verb">Look for</span> <span class="rus">Искать (кого/что)</span> <span class="ex">(look for keys)</span>
+        </div>
+    </div>
+    <div class="item">
+        <div class="num-btn" onclick="toggle(65, this)">65</div>
+        <div class="content">
+            <span class="verb">Pay for</span> <span class="rus">Платить за</span> <span class="ex">(pay for lunch)</span>
+        </div>
+    </div>
+    <div class="item">
+        <div class="num-btn" onclick="toggle(66, this)">66</div>
+        <div class="content">
+            <span class="verb">Remind of</span> <span class="rus">Напоминать о (ком-то/чем-то)</span> <span class="ex">(remind of home)</span>
+        </div>
+    </div>
+    <div class="item">
+        <div class="num-btn" onclick="toggle(67, this)">67</div>
+        <div class="content">
+            <span class="verb">Scared of</span> <span class="rus">Бояться (чего-либо)</span> <span class="ex">(scared of heights)</span>
+        </div>
+    </div>
+    <div class="item">
+        <div class="num-btn" onclick="toggle(68, this)">68</div>
+        <div class="content">
+            <span class="verb">Shout at</span> <span class="rus">Кричать на (со злости)</span> <span class="ex">(shout at someone)</span>
+        </div>
+    </div>
+    <div class="item">
+        <div class="num-btn" onclick="toggle(69, this)">69</div>
+        <div class="content">
+            <span class="verb">Shout to</span> <span class="rus">Кричать (кому-то вдалеке)</span> <span class="ex">(shout to a friend)</span>
+        </div>
+    </div>
+    <div class="item">
+        <div class="num-btn" onclick="toggle(70, this)">70</div>
+        <div class="content">
+            <span class="verb">Spend on</span> <span class="rus">Тратить на</span> <span class="ex">(spend on clothes)</span>
+        </div>
+    </div>
+    <div class="item">
+        <div class="num-btn" onclick="toggle(71, this)">71</div>
+        <div class="content">
+            <span class="verb">Talk to</span> <span class="rus">Разговаривать с</span> <span class="ex">(talk to mom)</span>
+        </div>
+    </div>
+    <div class="item">
+        <div class="num-btn" onclick="toggle(72, this)">72</div>
+        <div class="content">
+            <span class="verb">Thank for</span> <span class="rus">Благодарить за</span> <span class="ex">(thank for help)</span>
+        </div>
+    </div>
+    <div class="item">
+        <div class="num-btn" onclick="toggle(73, this)">73</div>
+        <div class="content">
+            <span class="verb">Think about</span> <span class="rus">Думать о (обдумывать)</span> <span class="ex">(think about moving)</span>
+        </div>
+    </div>
+    <div class="item">
+        <div class="num-btn" onclick="toggle(74, this)">74</div>
+        <div class="content">
+            <span class="verb">Wait for</span> <span class="rus">Ждать (кого/чего)</span> <span class="ex">(wait for a taxi)</span>
+        </div>
+    </div>
+    <div class="item">
+        <div class="num-btn" onclick="toggle(75, this)">75</div>
+        <div class="content">
+            <span class="verb">Worry about</span> <span class="rus">Беспокоиться о / Волноваться</span> <span class="ex">(worry about money)</span>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    let selectedIds = [];
+
+    function toggle(id, element) {
+        const index = selectedIds.indexOf(id);
+
+        if (index > -1) {
+            selectedIds.splice(index, 1);
+            element.classList.remove('active');
+        } else {
+            selectedIds.push(id);
+            element.classList.add('active');
+        }
+
+        selectedIds.sort(function(a, b) {
+            return a - b;
+        });
+
+        document.getElementById('selected-numbers').textContent = selectedIds.join(', ');
+    }
+</script>
+
+</body>
+</html>
